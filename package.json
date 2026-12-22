@@ -1,0 +1,21 @@
+{
+  "name": "pexiov-windows",
+  "productName": "Pexiov Windows",
+  "version": "0.1.0",
+  "description": "Community Windows port of Rinrroy/Pexiov",
+  "author": "Pexiov contributors",
+  "license": "AGPL-3.0-only",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "package": "electron-packager . Pexiov --platform=win32 --arch=x64 --electron-version=45.8.2 --out=../../outputs/Pexiov-Windows --overwrite --icon=assets/Pexiov.ico --prune=true --ignore=\"^/(test|node_modules/@electron/packager)\""
+  },
+  "dependencies": {
+    "fflate": "0.8.2"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "@electron/packager": "20.3.1"
+  }
+}
