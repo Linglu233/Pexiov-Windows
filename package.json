@@ -9,7 +9,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test test/*.test.cjs",
-    "package": "electron-packager . Pexiov --platform=win32 --arch=x64 --electron-version=45.8.2 --out=../../outputs/Pexiov-Windows --overwrite --icon=assets/Pexiov.ico --prune=true --ignore=\"^/(test|node_modules/@electron/packager)\""
+    "package": "electron-packager . Pexiov --platform=win32 --arch=x64 --electron-version=45.8.2 --out=dist --overwrite --icon=assets/Pexiov.ico --prune=true --ignore=\"^/(test|node_modules/@electron/packager|dist)\""
   },
   "dependencies": {
     "fflate": "0.8.2"

@@ -24,6 +24,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Pexiov-Windows-x64
-          path: outputs/Pexiov-Windows/Pexiov-win32-x64/
+          path: dist/Pexiov-win32-x64/
           if-no-files-found: error
           retention-days: 14

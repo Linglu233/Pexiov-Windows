@@ -17,7 +17,7 @@ npm start
 npm run package
 ```
 
-The `package` script produces a portable Windows application. Run `Pexiov.exe` inside the generated `Pexiov-win32-x64` directory.
+The `package` script produces a portable Windows application. Run `Pexiov.exe` inside the generated `dist/Pexiov-win32-x64` directory.
 
 ## Login and network
 
