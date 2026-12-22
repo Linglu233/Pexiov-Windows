@@ -1,8 +1,8 @@
 {
   "name": "pexiov-windows",
   "productName": "Pexiov Windows",
-  "version": "0.1.0",
-  "description": "Community Windows port of Rinrroy/Pexiov",
+  "version": "0.1.2",
+  "description": "非官方 Pexiov Windows 客户端 — Electron 原生桌面复刻，fork 自 Rinrroy/Pexiov（AGPL-3.0）",
   "author": "Pexiov contributors",
   "license": "AGPL-3.0-only",
   "main": "src/main.cjs",

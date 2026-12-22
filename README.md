@@ -1,14 +1,16 @@
-# Pexiov Windows
+# Pexiov-Windows
 
-Independent Windows desktop port of [Rinrroy/Pexiov](https://github.com/Rinrroy/Pexiov), licensed under AGPL-3.0. This project is not affiliated with pixiv.
+非官方 Pexiov Windows 客户端 — Electron 桌面复刻，fork 自 [Rinrroy/Pexiov](https://github.com/Rinrroy/Pexiov)（AGPL-3.0）。
 
-Pexiov Windows recreates the original glass navigation, liquid-glass and theme settings, ranking and search experience, illustration waterfall, work detail, local and account bookmarks, novel reader, manga viewer, ugoira playback, download queue, favorites history, artist following, series subscriptions, collections, pixivision articles, local content filters and OpenAI-compatible text/manga translation.
+基于 Pexiov Android v1.6.122 的界面与 API 独立重写，并持续同步新功能。保留液态玻璃、插画 / 漫画 / 小说分类推荐与搜索、瀑布流、收藏、排版小说阅读、漫画、动图、下载、系列追更、屏蔽与 AI 翻译。与 pixiv 官方无关。
 
-The Windows app uses pixiv's official web authorization in a separate Chromium window. Users log in with their own pixiv account; the app does not need a pre-existing Refresh Token. Credentials never go into the app renderer or repository. Tokens and translation API keys are protected with Windows DPAPI-backed Electron safe storage. Image and pagination requests are restricted to expected pixiv hosts.
+## Windows 下载
 
-## Build and run
+从 [GitHub Releases](https://github.com/Linglu233/Pexiov-Windows/releases) 下载完整 Windows x64 便携版，解压后在文件夹内运行 `Pexiov.exe`。
 
-Requirements: 64-bit Windows 10/11, Node.js 22.12 or later and npm.
+## Windows 本地构建
+
+要求 Windows 10/11 x64、Node.js 22.12 或更新版本及 npm。
 
 ```powershell
 npm ci
@@ -17,26 +19,16 @@ npm start
 npm run package
 ```
 
-The `package` script produces a portable Windows application. Run `Pexiov.exe` inside the generated `dist/Pexiov-win32-x64` directory.
+程序无需安卓模拟器。账号在 pixiv 官方网页登录。成功登录后，刷新令牌由 Windows 本机加密保存，并在后续启动时自动恢复会话；网络暂时断开时会保留登录信息，恢复连接后自动续期。pixiv 网页、作品、图片和账号功能需要能访问 pixiv 的网络。
 
-## Login and network
+小说阅读器支持章节目录、注音、着重号、正文跳转、插图、单页翻页、连续滚动、书签和记忆阅读进度；字号、字重、字体、纸张、行距、段落、缩进和边距都可保存并跨次使用。
 
-Open **My space → Settings → Network & login → Check login connections**, then choose **Open pixiv login window**. No Refresh Token is required. The application can use the Windows system proxy or an explicitly configured local HTTP/SOCKS5 proxy. The proxy must already be running and able to reach pixiv. A failed network diagnostic is shown with the relevant host and timeout or HTTP status.
+支持跟随 Windows 系统代理或手动填写运行中的 HTTP/SOCKS5 代理。翻译支持 OpenAI 兼容服务；被选择的原文或漫画图像会发送至用户设置的服务。账号令牌和 AI 密钥不会储存在项目源码中，使用 Windows 本机加密保护。
 
-Online work lists and account actions need a working pixiv connection. AI translation requires a configured OpenAI-compatible endpoint; the selected text or image is sent to that endpoint.
+## 本次同步
 
-## Local data
+Windows 0.1.2 同步上游 v1.6.122 的主要小说阅读、推荐和动态分类更新。具体功能、验证和平台差异见 [更新记录](CHANGELOG.md)。
 
-Windows settings and the offline library are saved in the per-user Electron data directory. Access and refresh tokens and AI API keys use the Windows-provided encryption service. Image cache, bookmarks, viewing history, download tasks and novel reading positions stay local unless their related account or translation feature requires a network request.
+## AGPL-3.0
 
-## Scope and limitations
-
-This is an independently implemented Windows port, not a cross-compiled Android app. Basic desktop UI, local settings, favorites persistence, novel reading and the packaged Windows shell have automated local smoke checks. Pixiv account login, live ranking/search responses and image access need a network that can reach pixiv and must be verified with the user's own account.
-
-Some mobile-specific behavior is not reproduced, including Android wallpaper-derived colors, Android notifications, mobile external-rule import and every language string. pixivision article layout is reimplemented for desktop but can need updates if the site changes its HTML.
-
-## Upstream attribution
-
-Upstream source commit used during this port: `ab4b6f18bd8ba17d53433f95baecc681d05d1038`.
-
-Keep the accompanying [AGPL-3.0 license](LICENSE) with this source. The port contains no upstream account tokens, Refresh Tokens, API keys or Windows user data.
+本移植版遵循随附的 [AGPL-3.0](LICENSE)，源项目为 Rinrroy/Pexiov。可在网络正常且使用本人账号时验证 pixiv 登录及在线数据功能。
