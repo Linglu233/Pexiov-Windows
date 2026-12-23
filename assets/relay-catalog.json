@@ -1,0 +1,1001 @@
+{
+  "rankings": [
+    "bookmarks",
+    "views",
+    "ai",
+    "wallpapers",
+    "recent",
+    "site",
+    "prime-tags",
+    "prime-works",
+    "trending-works",
+    "trending-artists",
+    "yearly",
+    "monthly",
+    "by-tag",
+    "tags",
+    "manga-series",
+    "novel-series",
+    "artists",
+    "consistent-artists",
+    "conversion-works",
+    "single-works",
+    "gallery-works"
+  ],
+  "catalog": [
+    {
+      "group": "作品",
+      "name": "bookmarks",
+      "title": "收藏榜",
+      "path": "/v1/rankings/bookmarks",
+      "description": "按作品收录时的收藏总数降序排列。",
+      "parameters": {
+        "type": {
+          "description": "插画 / 漫画 / 小说",
+          "values": [
+            "illust",
+            "manga",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "length": {
+          "description": "仅小说。按字数分为全部、少于 2 万、2 万至不足 5 万、至少 5 万",
+          "values": [
+            "all",
+            "short",
+            "medium",
+            "long"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    },
+    {
+      "group": "作品",
+      "name": "views",
+      "title": "浏览榜",
+      "path": "/v1/rankings/views",
+      "description": "按作品收录时的浏览总数降序排列。",
+      "parameters": {
+        "type": {
+          "description": "插画 / 漫画 / 小说",
+          "values": [
+            "illust",
+            "manga",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    },
+    {
+      "group": "作品",
+      "name": "ai",
+      "title": "AI 作品收藏榜",
+      "path": "/v1/rankings/ai",
+      "description": "只收录标记为 AI 的作品，按收藏数排序。",
+      "parameters": {
+        "type": {
+          "description": "插画 / 漫画",
+          "values": [
+            "illust",
+            "manga"
+          ],
+          "default": "illust"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    },
+    {
+      "group": "作品",
+      "name": "wallpapers",
+      "title": "壁纸榜",
+      "path": "/v1/rankings/wallpapers",
+      "description": "按屏幕比例筛选插画，再按收藏数排序。",
+      "parameters": {
+        "screen": {
+          "description": "桌面 / 手机",
+          "values": [
+            "desktop",
+            "phone"
+          ],
+          "default": "desktop"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    },
+    {
+      "group": "发现",
+      "name": "recent",
+      "title": "当前最热",
+      "path": "/v1/rankings/recent",
+      "description": "实时模式按最近收藏时间倒序去重。日、周、月模式按窗口内的收藏次数排序，window_bookmarks 仅在这三种模式下返回，聚合结果缓存 60 秒。",
+      "parameters": {
+        "type": {
+          "description": "插画 / 漫画 / 小说",
+          "values": [
+            "illust",
+            "manga",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "window": {
+          "description": "实时 / 近 24 小时 / 7 天 / 30 天",
+          "values": [
+            "live",
+            "day",
+            "week",
+            "month"
+          ],
+          "default": "live"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "recent",
+      "maxRank": 100
+    },
+    {
+      "group": "发现",
+      "name": "site",
+      "title": "本月收藏",
+      "path": "/v1/rankings/site",
+      "description": "同 App 发现页的站长推荐，按近 7 天站内收藏次数排序。查自然月发布的作品请用月度收藏榜。",
+      "parameters": {
+        "type": {
+          "description": "插画 / 漫画 / 小说",
+          "values": [
+            "illust",
+            "manga",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "trending",
+      "maxRank": 100
+    },
+    {
+      "group": "发现",
+      "name": "prime-tags",
+      "title": "热度标签",
+      "path": "/v1/rankings/prime-tags",
+      "description": "App 发现页的精选标签目录，按原名稳定分页。用 tag 原名查询热度标签作品。",
+      "parameters": {
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]{0,2})$"
+        }
+      },
+      "item": "primeTag",
+      "maxRank": 1000
+    },
+    {
+      "group": "发现",
+      "name": "prime-works",
+      "title": "热度标签作品",
+      "path": "/v1/rankings/prime-works",
+      "description": "按精选目录原有顺序列出标签下的公开插画。",
+      "parameters": {
+        "tag": {
+          "description": "标签原名，精确匹配，最多 64 个字符",
+          "example": "初音ミク",
+          "pattern": "^[^\\x00-\\x1f\\x7f]{1,64}$",
+          "required": true
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    },
+    {
+      "group": "发现",
+      "name": "trending-works",
+      "title": "热门作品榜",
+      "path": "/v1/rankings/trending-works",
+      "description": "按指定周期内的站内综合热度或收藏次数排序。",
+      "parameters": {
+        "type": {
+          "description": "插画 / 漫画 / 小说",
+          "values": [
+            "illust",
+            "manga",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "window": {
+          "description": "近 7 天 / 24 小时 / 30 天",
+          "values": [
+            "week",
+            "day",
+            "month"
+          ],
+          "default": "week"
+        },
+        "sort": {
+          "description": "综合热度 / 收藏次数",
+          "values": [
+            "score",
+            "bookmark"
+          ],
+          "default": "score"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "trending",
+      "maxRank": 100
+    },
+    {
+      "group": "发现",
+      "name": "trending-artists",
+      "title": "热门画师榜",
+      "path": "/v1/rankings/trending-artists",
+      "description": "按指定周期内的关注热度排序。",
+      "parameters": {
+        "window": {
+          "description": "近 7 天 / 24 小时 / 30 天",
+          "values": [
+            "week",
+            "day",
+            "month"
+          ],
+          "default": "week"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "trendingArtist",
+      "maxRank": 100
+    },
+    {
+      "group": "分类",
+      "name": "yearly",
+      "title": "年度收藏榜",
+      "path": "/v1/rankings/yearly",
+      "description": "按作品发表年份筛选，再按收藏数排序。",
+      "parameters": {
+        "type": {
+          "description": "插画 / 漫画 / 小说",
+          "values": [
+            "illust",
+            "manga",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "year": {
+          "description": "作品发表年份 YYYY",
+          "example": "2025",
+          "pattern": "^(?:19|20)[0-9]{2}$",
+          "required": true
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    },
+    {
+      "group": "分类",
+      "name": "monthly",
+      "title": "月度收藏榜",
+      "path": "/v1/rankings/monthly",
+      "description": "按作品发表的自然月筛选，再按收藏数排序。",
+      "parameters": {
+        "type": {
+          "description": "插画 / 漫画 / 小说",
+          "values": [
+            "illust",
+            "manga",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "month": {
+          "description": "作品发表月份 YYYY-MM",
+          "example": "2025-12",
+          "pattern": "^(?:19|20)[0-9]{2}-(?:0[1-9]|1[0-2])$",
+          "required": true
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    },
+    {
+      "group": "分类",
+      "name": "by-tag",
+      "title": "标签作品榜",
+      "path": "/v1/rankings/by-tag",
+      "description": "在主库中按标签原名匹配作品，再按收藏数排序。",
+      "parameters": {
+        "type": {
+          "description": "插画 / 漫画 / 小说",
+          "values": [
+            "illust",
+            "manga",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "tag": {
+          "description": "标签原名，精确匹配，最多 64 个字符",
+          "example": "初音ミク",
+          "pattern": "^[^\\x00-\\x1f\\x7f]{1,64}$",
+          "required": true
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    },
+    {
+      "group": "分类",
+      "name": "tags",
+      "title": "标签排行榜",
+      "path": "/v1/rankings/tags",
+      "description": "按收录的插画数排列标签。可将 tag 传给标签作品榜。",
+      "parameters": {
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "tag",
+      "maxRank": 100
+    },
+    {
+      "group": "分类",
+      "name": "manga-series",
+      "title": "漫画系列榜",
+      "path": "/v1/rankings/manga-series",
+      "description": "按系列累计收藏数排序，代表作须为公开全年龄漫画。",
+      "parameters": {
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "series",
+      "maxRank": 100
+    },
+    {
+      "group": "分类",
+      "name": "novel-series",
+      "title": "小说系列榜",
+      "path": "/v1/rankings/novel-series",
+      "description": "按系列累计收藏数排序，代表作须为公开全年龄小说。",
+      "parameters": {
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "series",
+      "maxRank": 100
+    },
+    {
+      "group": "画师与精选",
+      "name": "artists",
+      "title": "画师排行榜",
+      "path": "/v1/rankings/artists",
+      "description": "按插画总收藏或平均收藏排序，均值榜要求至少 20 件作品。",
+      "parameters": {
+        "sort": {
+          "description": "总收藏 / 平均收藏",
+          "values": [
+            "total",
+            "avg"
+          ],
+          "default": "total"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "artist",
+      "maxRank": 100
+    },
+    {
+      "group": "画师与精选",
+      "name": "consistent-artists",
+      "title": "无废片实力画师榜",
+      "path": "/v1/rankings/consistent-artists",
+      "description": "按收藏中位数、校正后的达标率或下四分位数比较作者表现。",
+      "parameters": {
+        "type": {
+          "description": "插画 / 小说",
+          "values": [
+            "illust",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "sort": {
+          "description": "中位数 / 达标率 / 下四分位数",
+          "values": [
+            "p50",
+            "hit_rate",
+            "p25"
+          ],
+          "default": "p50"
+        },
+        "min_works": {
+          "description": "最低作品数",
+          "values": [
+            "20",
+            "10",
+            "30",
+            "50"
+          ],
+          "default": "20"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "consistentArtist",
+      "maxRank": 100
+    },
+    {
+      "group": "画师与精选",
+      "name": "conversion-works",
+      "title": "一眼沦陷榜",
+      "path": "/v1/rankings/conversion-works",
+      "description": "按浏览转化为收藏的表现排序，小众模式筛选收藏较少的作品。",
+      "parameters": {
+        "scope": {
+          "description": "全部 / 小众佳作",
+          "values": [
+            "all",
+            "gem"
+          ],
+          "default": "all"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    },
+    {
+      "group": "画师与精选",
+      "name": "single-works",
+      "title": "单图作品榜",
+      "path": "/v1/rankings/single-works",
+      "description": "按收藏量精选单图作品，限制头部同作者重复。",
+      "parameters": {
+        "scope": {
+          "description": "全部 / 原创 / 近 180 天",
+          "values": [
+            "all",
+            "original",
+            "recent"
+          ],
+          "default": "all"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    },
+    {
+      "group": "画师与精选",
+      "name": "gallery-works",
+      "title": "多图作品榜",
+      "path": "/v1/rankings/gallery-works",
+      "description": "按收藏量精选多图作品，限制头部同作者重复。",
+      "parameters": {
+        "tier": {
+          "description": "至少 8 页 / 至少 15 页 / 故事",
+          "values": [
+            "8p",
+            "15p",
+            "story"
+          ],
+          "default": "8p"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      },
+      "item": "work",
+      "maxRank": 100
+    }
+  ],
+  "endpoints": [
+    {
+      "name": "corpus-works",
+      "group": "检索与推荐",
+      "title": "作品库检索",
+      "method": "GET",
+      "path": "/v1/corpus/works",
+      "item": "dataWork",
+      "description": "按标签、已收录的关键词或画师 ID 浏览作品库。tag、keyword、artist 最多选一个。按收录索引的收藏数或作品发表时间排序，快照中的收藏数可能与索引不同。仅返回已收录作品。",
+      "parameters": {
+        "kind": {
+          "description": "插画库（含漫画）或小说库",
+          "values": [
+            "illust",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "tag": {
+          "description": "标签原名，精确匹配，最多 64 个字符",
+          "pattern": "^[^\\x00-\\x1f\\x7f]{1,64}$",
+          "example": "初音ミク"
+        },
+        "keyword": {
+          "description": "标签原名或已收录的关键词，最多 64 个字符",
+          "pattern": "^[^\\x00-\\x1f\\x7f]{1,64}$"
+        },
+        "artist": {
+          "description": "Pixiv 画师 ID，正整数",
+          "pattern": "^[1-9][0-9]{0,14}$"
+        },
+        "sort": {
+          "description": "收藏数降序 / 最新发表 / 关键词收录顺序（需 keyword）",
+          "values": [
+            "popular",
+            "new",
+            "shelf"
+          ],
+          "default": "popular"
+        },
+        "min_bookmarks": {
+          "description": "最低收藏数，取 0–999999999。大于 0 时过滤收藏数未知或低于门槛的快照",
+          "default": "0",
+          "pattern": "^(?:0|[1-9][0-9]{0,8})$"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，原样传回 next_cursor",
+          "pattern": "^[A-Za-z0-9_-]{4,256}$"
+        }
+      }
+    },
+    {
+      "name": "topic-authors",
+      "group": "检索与推荐",
+      "title": "题材代表画师",
+      "method": "GET",
+      "path": "/v1/corpus/topic-authors",
+      "item": "topicArtist",
+      "description": "输入一个题材，获取画师和每人最多三件代表作 works。综合作品收藏和社区热度，冷门题材可能需要后台生成。",
+      "parameters": {
+        "tag": {
+          "description": "标签原名或已收录的关键词，最多 64 个字符",
+          "example": "雪ミク",
+          "pattern": "^[^\\x00-\\x1f\\x7f]{1,64}$",
+          "required": true
+        },
+        "limit": {
+          "description": "返回 1–15 位画师",
+          "default": "12",
+          "pattern": "^(?:[1-9]|1[0-5])$"
+        }
+      }
+    },
+    {
+      "name": "topic-updates",
+      "group": "检索与推荐",
+      "title": "多标签推荐",
+      "method": "POST",
+      "path": "/v1/corpus/topic-updates",
+      "item": "dataWork",
+      "description": "以 application/json 提交标签数组。混合不同题材并去重，优先近 90 天作品，候选不足时补充较早的热门作品。结果无需同时包含所有标签。",
+      "parameters": {
+        "tags": {
+          "description": "传入 1–12 个字符串组成的 JSON 数组，每个标签最多 64 个字符",
+          "example": [
+            "雪ミク",
+            "初音ミク"
+          ],
+          "pattern": "^[^\\x00-\\x1f\\x7f]{1,64}$",
+          "required": true,
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": 20,
+          "pattern": "^(?:[1-9]|1[0-9]|20)$",
+          "type": "integer"
+        }
+      }
+    },
+    {
+      "name": "search-artists",
+      "group": "检索与推荐",
+      "title": "画师搜索",
+      "method": "GET",
+      "path": "/v1/search/artists",
+      "item": "dataArtist",
+      "description": "按画师名搜索，曾用名也能匹配。返回收录的名称和插画统计，按总收藏或平均收藏排序。均值排序仅含至少 20 件插画的画师。",
+      "parameters": {
+        "q": {
+          "description": "画师名片段，最多 64 个字符",
+          "example": "米山",
+          "pattern": "^[^\\x00-\\x1f\\x7f]{1,64}$",
+          "required": true
+        },
+        "sort": {
+          "description": "总收藏 / 平均收藏",
+          "values": [
+            "total",
+            "avg"
+          ],
+          "default": "total"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      }
+    },
+    {
+      "name": "search-works",
+      "group": "检索与推荐",
+      "title": "作品搜索",
+      "method": "GET",
+      "path": "/v1/search/works",
+      "item": "dataWork",
+      "description": "在榜单库中按标题或画师名搜索，按收录时的收藏数降序。可叠加精确标签和发表时间筛选，year 和 month 二选一。查标签下的最新作品请用作品库检索。",
+      "parameters": {
+        "q": {
+          "description": "标题或画师名的连续片段，最多 64 个字符，% 和 _ 按原文匹配",
+          "example": "ミク",
+          "pattern": "^[^\\x00-\\x1f\\x7f]{1,64}$",
+          "required": true
+        },
+        "type": {
+          "description": "插画 / 漫画 / 小说",
+          "values": [
+            "illust",
+            "manga",
+            "novel"
+          ],
+          "default": "illust"
+        },
+        "tag": {
+          "description": "标签原名，精确匹配，最多 64 个字符",
+          "pattern": "^[^\\x00-\\x1f\\x7f]{1,64}$"
+        },
+        "year": {
+          "description": "作品发表年份 YYYY",
+          "pattern": "^(?:19|20)[0-9]{2}$"
+        },
+        "month": {
+          "description": "作品发表月份 YYYY-MM",
+          "pattern": "^(?:19|20)[0-9]{2}-(?:0[1-9]|1[0-2])$"
+        },
+        "ai": {
+          "description": "全部 / 排除标记为 AI 的作品",
+          "values": [
+            "all",
+            "exclude"
+          ],
+          "default": "all"
+        },
+        "length": {
+          "description": "仅小说。按字数分为全部、少于 2 万、2 万至不足 5 万、至少 5 万",
+          "values": [
+            "all",
+            "short",
+            "medium",
+            "long"
+          ],
+          "default": "all"
+        },
+        "limit": {
+          "description": "每页 1–20 条",
+          "default": "20",
+          "pattern": "^(?:[1-9]|1[0-9]|20)$"
+        },
+        "cursor": {
+          "description": "首页省略，后续传上页 next_cursor",
+          "pattern": "^(?:0|[1-9][0-9]?)$"
+        }
+      }
+    }
+  ]
+}

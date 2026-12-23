@@ -2,7 +2,7 @@
 
 非官方 Pexiov Windows 客户端 — Electron 桌面复刻，fork 自 [Rinrroy/Pexiov](https://github.com/Rinrroy/Pexiov)（AGPL-3.0）。
 
-基于 Pexiov Android v1.6.122 的界面与 API 独立重写，并持续同步新功能。保留液态玻璃、插画 / 漫画 / 小说分类推荐与搜索、瀑布流、收藏、排版小说阅读、漫画、动图、下载、系列追更、屏蔽与 AI 翻译。与 pixiv 官方无关。
+基于 Pexiov Android v1.6.126 的界面与 API 独立重写，并持续同步新功能。保留液态玻璃、插画 / 漫画 / 小说分类推荐与搜索、瀑布流、收藏、排版小说阅读、漫画、动图、下载、系列追更、屏蔽与 AI 翻译。与 pixiv 官方无关。
 
 ## Windows 下载
 
@@ -27,7 +27,7 @@ npm run package
 
 ## 本次同步
 
-Windows 0.1.2 同步上游 v1.6.122 的主要小说阅读、推荐和动态分类更新。具体功能、验证和平台差异见 [更新记录](CHANGELOG.md)。
+Windows 0.1.3 同步上游 v1.6.126：特色榜、题材画师、多标签推荐、短文本翻译与看图缩放。中转接入说明见 [数据中转](docs/relay.md)。具体功能、验证和平台差异见 [更新记录](CHANGELOG.md)。
 
 ## AGPL-3.0
 
