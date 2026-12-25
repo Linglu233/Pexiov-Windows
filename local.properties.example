@@ -1,0 +1,4 @@
+# 复制为项目根目录下的 local.properties，填入获授权的两项值。不要提交该文件。
+# 同名环境变量优先。不要在等号后的值外面加引号。
+PIXSHAFT_CLIENT_ID=
+PIXSHAFT_CLIENT_SECRET=

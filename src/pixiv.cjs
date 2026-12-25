@@ -18,11 +18,38 @@ class Pixiv{
  else if(kind==='recommend'||kind==='feed'||kind==='bookmarks'||kind==='userWorks'||kind==='related'||kind==='following'){let endpoint,params={filter:'for_android',offset:(page-1)*30};if(kind==='recommend'){endpoint=args.type==='manga'?'/v1/manga/recommended':'/v1/illust/recommended';if(args.type==='manga')params.include_ranking_label='false';else params.include_ranking_illusts='false';}if(kind==='feed'){endpoint='/v2/illust/follow';params.restrict=args.restrict==='private'?'private':'public';}if(kind==='bookmarks'){endpoint='/v1/user/bookmarks/illust';params.user_id=this.getAuth()?.user?.id;params.restrict=args.restrict==='private'?'private':'public';if(args.tag)params.tag=args.tag;}if(kind==='userWorks'){endpoint='/v1/user/illusts';params.user_id=args.id;params.type=args.type??'illust';}if(kind==='related'){endpoint='/v2/illust/related';params.illust_id=args.id;}if(kind==='following'){endpoint='/v1/user/following';params.user_id=this.getAuth()?.user?.id;params.restrict=args.restrict==='private'?'private':'public';}const url=safeCursor(args.next,endpoint)??API+endpoint+'?'+new URLSearchParams(params);data=await this.json(url,{auth:kind!=='related'});items=kind==='following'?(data.user_previews??[]).map(x=>({kind:'user',id:String(x.user.id),title:x.user.name,userName:x.user.account,thumbUrl:x.user.profile_image_urls?.medium,works:(x.illusts??[]).map(normalizeIllust),followed:x.user.is_followed})):(data.illusts??[]).map(normalizeIllust);next=data.next_url??null;}
  else if(kind==='search'){if(args.type==='user'){data=await this.json(API+'/v1/search/user?'+new URLSearchParams({word:q.word,filter:'for_android',offset:(page-1)*30}),{auth:true});items=(data.user_previews??[]).map(x=>({kind:'user',id:String(x.user.id),title:x.user.name,userName:x.user.account,thumbUrl:x.user.profile_image_urls?.medium,works:(x.illusts??[]).map(normalizeIllust),followed:x.user.is_followed}));next=data.next_url??null;}
  else if(args.type==='novel'){if(logged){const endpoint='/v1/search/novel';data=await this.json(safeCursor(args.next,endpoint)??API+endpoint+'?'+new URLSearchParams({word:q.word,search_target:q.target,sort:args.sort==='date_asc'?'date_asc':'date_desc',offset:(page-1)*30}),{auth:true});items=(data.novels??[]).map(normalizeNovel);next=data.next_url??null;}else{data=await this.json(WEB+'/ajax/search/novels/'+encodeURIComponent(q.word)+'?'+new URLSearchParams({word:q.word,order:'date_d',mode:'all',p:page,s_mode:q.webTarget}));items=(data.body?.novel?.data??[]).map(normalizeNovel);next=items.length?String(page+1):null;}}
- else if(logged){let endpoint='/v1/search/illust';const premium=this.getAuth().user?.premium;const sort=args.sort??'date_desc';if(sort==='popular_desc'&&!premium){if(page>1)return {items:[],next:null,notice:'非会员热门预览已显示全部结果'};endpoint='/v1/search/popular-preview/illust';}const params={word:q.word,search_target:q.target,filter:'for_android',sort,offset:(page-1)*30};if(args.startDate)params.start_date=args.startDate;if(args.endDate)params.end_date=args.endDate;data=await this.json(safeCursor(args.next,endpoint)??API+endpoint+'?'+new URLSearchParams(params),{auth:true});items=(data.illusts??[]).map(normalizeIllust);next=data.next_url??null;}
+ else if (logged) {
+   const sort = args.sort ?? 'date_desc';
+   const popular = sort === 'popular_desc';
+   // This desktop build has no premium-session SDK. Only a verified pixiv
+   // Premium account continues through the user's own OAuth cursor.
+   if (popular && page === 1 && !args.next) {
+     await this.access();
+     const id = this.getAuth()?.user?.id;
+     if (isId(id)) {
+       const profile = await this.user(id).catch(() => null);
+       const account = this.getAuth();
+       if (account?.user?.id === id && typeof profile?.premium === 'boolean' &&
+           profile.premium !== account.user.premium) {
+         await this.setAuth({ ...account, user: { ...account.user, premium: profile.premium } });
+       }
+     }
+   }
+   const preview = popular && !this.getAuth()?.user?.premium;
+   if (preview && (page > 1 || args.next)) return { items: [], next: null, notice: '热门预览仅显示前 30 条' };
+   const endpoint = preview ? '/v1/search/popular-preview/illust' : '/v1/search/illust';
+   const params = { word: q.word, search_target: q.target, filter: 'for_android', sort, offset: (page - 1) * 30 };
+   if (args.startDate) params.start_date = args.startDate;
+   if (args.endDate) params.end_date = args.endDate;
+   data = await this.json(safeCursor(args.next, endpoint) ?? API + endpoint + '?' + new URLSearchParams(params), { auth: true });
+   items = (data.illusts ?? []).map(normalizeIllust);
+   if (preview) return { items: items.slice(0, 30), next: null, notice: '非会员热门预览仅显示前 30 条' };
+   next = data.next_url ?? null;
+ }
  else{const params={word:q.word,order:args.sort==='date_asc'?'date':'date_d',mode:'all',p:page,s_mode:q.webTarget,type:'all',lang:'zh'};if(args.startDate)params.scd=args.startDate;if(args.endDate)params.ecd=args.endDate;data=await this.json(WEB+'/ajax/search/artworks/'+encodeURIComponent(q.word)+'?'+new URLSearchParams(params));items=(data.body?.illustManga?.data??data.body?.illust?.data??[]).map(normalizeIllust);next=items.length?String(page+1):null;}}
  return {items,next};}
  async detail(id,kind='illust'){if(!isId(id))throw new Error('作品编号无效');if(kind==='novel'){const x=await this.json(WEB+'/ajax/novel/'+id);return normalizeNovel(x.body);}let model;try{const r=await this.json(WEB+'/ajax/illust/'+id);model=normalizeIllust(r.body);const pages=await this.json(WEB+'/ajax/illust/'+id+'/pages');model.pages=(pages.body??[]).map(x=>x.urls?.original??x.urls?.regular).filter(Boolean);}catch(e){if(!this.getAuth()?.refresh)throw e;const r=await this.json(API+'/v1/illust/detail?illust_id='+id,{auth:true});model=normalizeIllust(r.illust);}if(!model.pages.length&&model.original)model.pages=[model.original];if(!model.pages.length&&model.thumbUrl)model.pages=[model.thumbUrl];return model;}
- async user(id){if(!isId(id))throw new Error('画师编号无效');if(this.getAuth()?.refresh){const r=await this.json(API+'/v1/user/detail?user_id='+id+'&filter=for_android',{auth:true});return {id:String(r.user.id),name:r.user.name,comment:cleanText(r.user.comment),avatar:r.user.profile_image_urls?.medium,followed:r.user.is_followed,profile:r.profile};}const r=await this.json(WEB+'/ajax/user/'+id+'?full=1&lang=zh');return {id,name:r.body.name,comment:cleanText(r.body.comment),avatar:r.body.imageBig??r.body.image,followed:r.body.isFollowed};}
+ async user(id){if(!isId(id))throw new Error('画师编号无效');if(this.getAuth()?.refresh){const r=await this.json(API+'/v1/user/detail?user_id='+id+'&filter=for_android',{auth:true});return {id:String(r.user.id),name:r.user.name,comment:cleanText(r.user.comment),avatar:r.user.profile_image_urls?.medium,followed:r.user.is_followed,premium:r.profile?.is_premium??r.user.is_premium,profile:r.profile};}const r=await this.json(WEB+'/ajax/user/'+id+'?full=1&lang=zh');return {id,name:r.body.name,comment:cleanText(r.body.comment),avatar:r.body.imageBig??r.body.image,followed:r.body.isFollowed};}
  async bookmark({id,remove=false,restrict='private',tags=[]}){if(!isId(id))throw new Error('作品编号无效');const form={illust_id:id};if(!remove){form.restrict=restrict==='public'?'public':'private';if(tags.length)form.tags=tags.join(' ');}await this.json(API+'/v2/illust/bookmark/'+(remove?'delete':'add'),{auth:true,method:'POST',form});return {ok:true};}
  async follow({id,remove=false,restrict='public'}){if(!isId(id))throw new Error('画师编号无效');await this.json(API+'/v1/user/follow/'+(remove?'delete':'add'),{auth:true,method:'POST',form:{user_id:id,restrict:restrict==='private'?'private':'public'}});return {ok:true};}
  async trending(kind='illust'){if(!['illust','novel'].includes(kind))throw new Error('无效的热门标签类别');const d=await this.json(API+'/v1/trending-tags/'+kind+'?filter=for_android');return(d.trend_tags??[]).map(x=>({tag:x.tag,translated:x.translated_name,illust:x.illust?normalizeIllust(x.illust):null,novel:x.novel?normalizeNovel(x.novel):null}));}
