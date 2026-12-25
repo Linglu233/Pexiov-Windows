@@ -20,7 +20,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run package
+      - name: Package preview for pull requests
+        if: github.event_name == 'pull_request'
+        run: npm run package
+      - name: Package Windows on main
+        if: github.event_name == 'push'
+        env:
+          PIXSHAFT_CLIENT_ID: ${{ secrets.PIXSHAFT_CLIENT_ID }}
+          PIXSHAFT_CLIENT_SECRET: ${{ secrets.PIXSHAFT_CLIENT_SECRET }}
+        run: npm run package
       - uses: actions/upload-artifact@v4
         with:
           name: Pexiov-Windows-x64
